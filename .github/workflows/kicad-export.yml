@@ -1,0 +1,94 @@
+name: Export KiCad schematics to PDF
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "**.kicad_sch"
+      - "**.kicad_pro"
+      - ".github/workflows/kicad-export.yml"
+  workflow_dispatch: # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write # needed for the commit-back job
+
+env:
+  OUTPUT_DIR: pdf
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    container:
+      # Match this to the KiCad version you edit with.
+      # An older kicad-cli can't open files saved by a newer KiCad.
+      image: kicad/kicad:10.0
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Export schematics
+        shell: bash
+        run: |
+          set -euo pipefail
+          # kicad-cli wants a writable home for its config
+          export HOME=/tmp/kicad-home
+          mkdir -p "$HOME" "$OUTPUT_DIR"
+
+          mapfile -t projects < <(find . -name '*.kicad_pro' \
+            -not -path './.git/*' -not -path "./$OUTPUT_DIR/*")
+
+          if [ ${#projects[@]} -eq 0 ]; then
+            echo "::error::No .kicad_pro file found in the repo"
+            exit 1
+          fi
+
+          for pro in "${projects[@]}"; do
+            sch="${pro%.kicad_pro}.kicad_sch"
+            name="$(basename "${pro%.kicad_pro}")"
+            if [ ! -f "$sch" ]; then
+              echo "::warning::No root schematic next to $pro, skipping"
+              continue
+            fi
+            echo "Exporting $sch"
+            # Add --black-and-white for a printer-friendly version
+            kicad-cli sch export pdf \
+              --output "$OUTPUT_DIR/${name}-schematic.pdf" \
+              "$sch"
+          done
+
+          ls -la "$OUTPUT_DIR"
+
+      - name: Upload PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: schematics-pdf-${{ github.sha }}
+          path: ${{ env.OUTPUT_DIR }}/*.pdf
+          if-no-files-found: error
+
+  # ---- Optional: commit the PDFs back to the branch ----
+  # Pushes made with GITHUB_TOKEN don't trigger new workflow runs,
+  # so this won't loop.
+  commit:
+    needs: export
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: schematics-pdf-${{ github.sha }}
+          path: ${{ env.OUTPUT_DIR }}
+
+      - name: Commit PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "$OUTPUT_DIR"
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Update schematic PDFs [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

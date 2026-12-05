@@ -3386,6 +3386,96 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "low fq pin"
+		(exclude_from_sim no)
+		(at 337.82 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "0f190c13-7695-4e65-84d7-207b0ed6901e")
+	)
+	(text "low fq pin"
+		(exclude_from_sim no)
+		(at 338.074 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "43cfec6f-fc90-45ab-af5d-a3ead7c63749")
+	)
+	(text "low fq pin"
+		(exclude_from_sim no)
+		(at 339.09 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4824418e-7cb3-4744-818d-530fb3c1377c")
+	)
+	(text "low fq pin"
+		(exclude_from_sim no)
+		(at 338.836 104.394 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4cf5fc42-eb99-4570-bb47-5b9daec319ba")
+	)
+	(text "low fq pin"
+		(exclude_from_sim no)
+		(at 339.09 173.228 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "87a5f95a-7e93-42e6-9138-84f683798764")
+	)
+	(text "low fq pin"
+		(exclude_from_sim no)
+		(at 338.836 167.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "8be827ae-1992-4d1b-a3c0-e8f2b58e774b")
+	)
+	(text "low fq pin"
+		(exclude_from_sim no)
+		(at 338.582 101.854 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "c37c0149-6765-4b19-8c67-fd048cf3e263")
+	)
+	(text "low fq pin"
+		(exclude_from_sim no)
+		(at 345.186 77.978 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "cf0a818f-d1d5-4d94-9bcc-d6755fd154bb")
+	)
+	(text "low fq pin"
+		(exclude_from_sim no)
+		(at 338.582 165.354 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "fc5bb31a-a379-431b-b88a-c99c10e2d1af")
+	)
 	(junction
 		(at 34.29 50.8)
 		(diameter 0)
@@ -3625,16 +3715,6 @@
 			(type default)
 		)
 		(uuid "1ade3b82-b443-4580-868d-6424ca8d02f7")
-	)
-	(wire
-		(pts
-			(xy 345.44 101.6) (xy 332.74 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1cfee099-50a9-4d52-94ba-6b7bb4af7e4a")
 	)
 	(wire
 		(pts
@@ -4008,16 +4088,6 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 106.68) (xy 332.74 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ffc6187-4e6c-4f89-964b-0c6d2992f0cc")
-	)
-	(wire
-		(pts
 			(xy 45.72 40.64) (xy 73.66 40.64)
 		)
 		(stroke
@@ -4058,16 +4128,6 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 104.14) (xy 332.74 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "86d2932f-809e-4b9e-9858-422758198b8f")
-	)
-	(wire
-		(pts
 			(xy 34.29 53.34) (xy 38.1 53.34)
 		)
 		(stroke
@@ -4075,16 +4135,6 @@
 			(type default)
 		)
 		(uuid "873ae86e-e0c5-4767-b7e0-6423e0b09ee0")
-	)
-	(wire
-		(pts
-			(xy 345.44 109.22) (xy 332.74 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8a5a836c-b2db-42a7-aef5-7da753aa082f")
 	)
 	(wire
 		(pts
@@ -4587,7 +4637,7 @@
 		(uuid "07bdf423-9b3e-4ba5-998b-fa3ba80b357e")
 	)
 	(label "TPAD3V3_SPI_INT_L"
-		(at 332.74 121.92 0)
+		(at 344.17 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4607,7 +4657,7 @@
 		(uuid "0c0a9583-359e-4a42-8010-d6da86dfcc48")
 	)
 	(label "SPI_TPAD3V3_MISO"
-		(at 332.74 139.7 0)
+		(at 332.74 134.62 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4627,7 +4677,7 @@
 		(uuid "0eda8742-1484-4dab-ad7a-a14cfab7bbc1")
 	)
 	(label "TPAD3V3_ACTUATOR_DISABLE_L"
-		(at 332.74 119.38 0)
+		(at 358.14 82.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4637,7 +4687,7 @@
 		(uuid "10836fb0-0a0d-482e-9d80-e58186289fe3")
 	)
 	(label "TPAD_KBD_WAKE_L"
-		(at 345.44 109.22 0)
+		(at 358.14 78.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4667,7 +4717,7 @@
 		(uuid "40ba773a-1896-43d9-b52a-108f28763e85")
 	)
 	(label "SPI_TPAD3V3_CS_L"
-		(at 332.74 134.62 0)
+		(at 347.98 151.13 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4717,7 +4767,7 @@
 		(uuid "7dde80e7-95d3-4fcb-9d8f-30d9c54ef198")
 	)
 	(label "I2C_TPAD3V3_SCL"
-		(at 345.44 101.6 0)
+		(at 332.74 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4737,7 +4787,7 @@
 		(uuid "ab4ba800-87ed-4a36-9a65-dd0d8aa08bdc")
 	)
 	(label "TPAD3V3_SPI_EN"
-		(at 332.74 144.78 0)
+		(at 358.14 153.67 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4747,7 +4797,7 @@
 		(uuid "afd8ff28-6d83-46a4-a0b1-410f36e7d613")
 	)
 	(label "SPI_TPAD3V3_CLK"
-		(at 332.74 165.1 0)
+		(at 332.74 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4827,7 +4877,7 @@
 		(uuid "e236b31d-5e5f-402f-a558-64678f47e84a")
 	)
 	(label "IPD_LID_OPEN"
-		(at 345.44 106.68 0)
+		(at 358.14 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4837,7 +4887,7 @@
 		(uuid "e2756585-cac2-40d3-ad0e-04ec9e668104")
 	)
 	(label "I2C_TPAD3V3_SDA"
-		(at 345.44 104.14 0)
+		(at 332.74 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
